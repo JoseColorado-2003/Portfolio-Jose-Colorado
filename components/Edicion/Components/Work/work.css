@@ -100,6 +100,34 @@
       transition: filter .5s ease-in-out, transform .5s ease-in-out;
     }
 
+.btn-fullscreen {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 16px;
+      border: 1px solid var(--paper);
+      border-radius: 6px;
+      background: var(--red);
+      color: var(--paper);
+      text-align: center;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: background .3s ease, opacity .3s ease;
+    }
+
+.btn-fullscreen:hover,
+.btn-fullscreen:focus-visible {
+      background: var(--paper);
+      color: var(--red);
+      border-color: var(--paper);
+    }
+
+.btn-fullscreen:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 2px;
+    }
+
 .portada-video img,
     .portada-video iframe {
       display: block;
