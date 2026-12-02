@@ -65,7 +65,7 @@ if (document.body.dataset.view === 'cv') {
     await loadCVComponents(document);
     const { initToolbar } = await import('../../Toolbar/toolbar.js');
     await initToolbar(document.querySelector('site-header'), {
-      links: [...cvLinks, { label: 'UGC', href: '../UGC/UGC.html', project: true }, { label: '3D', href: '../3D/3D.html', project: true }],
+      links: [...cvLinks, { label: 'Edición', href: '../Edicion/Edicion.html', project: true }, { label: '3D', href: '../3D/3D.html', project: true }],
       sections: document.querySelectorAll('main > * > section'),
       brandHref: '#cv-perfil',
     });
