@@ -90,6 +90,11 @@
       transition: opacity .25s ease, transform .25s ease;
     }
 
+.tarjeta-trabajo.tarjeta-grande {
+      grid-column: span 2;
+      aspect-ratio: 9 / 8;
+    }
+
 .tarjeta-trabajo.is-hidden {
       display: none;
     }
@@ -301,6 +306,10 @@
       .tarjeta-trabajo {
         max-width: 420px;
         margin: 0 auto;
+      }
+
+      .tarjeta-trabajo.tarjeta-grande {
+        grid-column: span 1;
       }
 
       .portada-video iframe,
