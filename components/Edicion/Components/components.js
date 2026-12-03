@@ -46,7 +46,7 @@ class PortfolioComponent extends HTMLElement {
       this.innerHTML = markup;
       this.querySelectorAll('[src]').forEach((element) => {
         const src = element.getAttribute('src');
-        element.setAttribute('src', new URL(src, new URL('../UGC.html', import.meta.url)).href);
+        element.setAttribute('src', new URL(src, new URL('../Edicion.html', import.meta.url)).href);
       });
     });
   }
@@ -60,10 +60,10 @@ const components = Array.from(document.querySelectorAll(Object.keys(componentFol
 try {
   await Promise.all([...components.map((component) => component.loadPromise), loadSharedContact(document)]);
 } catch (error) {
-  if (document.body.dataset.view === 'ugc') {
+  if (document.body.dataset.view === 'edicion') {
     const message = document.createElement('p');
     message.setAttribute('role', 'alert');
-    message.textContent = 'No se pudo cargar UGC. Recarga la página para volver a intentarlo.';
+    message.textContent = 'No se pudo cargar Edición. Recarga la página para volver a intentarlo.';
     document.body.prepend(message);
   }
   throw error;
@@ -92,8 +92,8 @@ await Promise.all([
   import('./Work/work.js'),
 ]);
 
-if (document.body.dataset.view === 'home') {
-  const { initToolbar, homeLinks } = await import('../../components/Toolbar/toolbar.js');
+if (document.body.dataset.view === 'edicion') {
+  const { initToolbar, homeLinks } = await import('../../Toolbar/toolbar.js');
   await initToolbar(document.querySelector('site-header'), {
     links: [...homeLinks, { label: 'VOLVER', href: '../CV/CV.html' }],
     sections: document.querySelectorAll('main > * > section'),

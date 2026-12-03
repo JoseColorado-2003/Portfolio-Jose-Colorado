@@ -1,7 +1,7 @@
 const video = document.getElementById('intro-video');
 
 const redirectHome = () => {
-  window.location.replace('../UGC/UGC.html');
+  window.location.replace('../Edicion/Edicion.html');
 };
 
 if (video) {

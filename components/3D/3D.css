@@ -7,7 +7,6 @@ three-proyectos-section {
   scroll-margin-top: 85px;
 }
 
-.three-hero,
 .three-work {
   padding: clamp(110px, 12vw, 170px) 0;
   overflow-x: clip;

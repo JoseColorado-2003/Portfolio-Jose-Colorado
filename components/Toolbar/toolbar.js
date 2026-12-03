@@ -5,7 +5,6 @@ export const homeLinks = [
   { label: 'Portfolio', href: '#trabajos' },
   { label: 'Proceso', href: '#valor' },
   { label: 'Experiencia', href: '#experiencia' },
-  { label: 'Tarifas', href: '#servicios' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
