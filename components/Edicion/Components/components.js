@@ -92,8 +92,8 @@ await Promise.all([
   import('./Work/work.js'),
 ]);
 
-if (document.body.dataset.view === 'home') {
-  const { initToolbar, homeLinks } = await import('../../components/Toolbar/toolbar.js');
+if (document.body.dataset.view === 'edicion') {
+  const { initToolbar, homeLinks } = await import('../../Toolbar/toolbar.js');
   await initToolbar(document.querySelector('site-header'), {
     links: [...homeLinks, { label: 'VOLVER', href: '../CV/CV.html' }],
     sections: document.querySelectorAll('main > * > section'),

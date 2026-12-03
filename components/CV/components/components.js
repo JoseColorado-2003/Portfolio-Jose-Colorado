@@ -46,6 +46,11 @@ class CVComponent extends HTMLElement {
       this.querySelectorAll('[src]').forEach((element) => {
         element.setAttribute('src', new URL(element.getAttribute('src'), new URL('../../', import.meta.url)).href);
       });
+      if (document.body.dataset.view !== 'cv') {
+        this.querySelectorAll('[data-project-view]').forEach((link) => {
+          link.setAttribute('href', `?page=${link.dataset.projectView}`);
+        });
+      }
     });
   }
 }
@@ -65,7 +70,7 @@ if (document.body.dataset.view === 'cv') {
     await loadCVComponents(document);
     const { initToolbar } = await import('../../Toolbar/toolbar.js');
     await initToolbar(document.querySelector('site-header'), {
-      links: [...cvLinks, { label: 'Edición', href: '../Edicion/Edicion.html', project: true }, { label: '3D', href: '../3D/3D.html', project: true }],
+      links: [...cvLinks, { label: 'Edición', href: '../Edicion/Edicion.html', project: true }, { label: '3D', href: '../3D/3D.html', project: true }, { label: 'Software', href: '../software/software.html', project: true }],
       sections: document.querySelectorAll('main > * > section'),
       brandHref: '#cv-perfil',
     });

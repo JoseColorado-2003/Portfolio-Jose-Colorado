@@ -1,6 +1,7 @@
 import { initToolbar, homeLinks } from './components/Toolbar/toolbar.js';
 import { loadCVComponents, cvLinks } from './components/CV/components/components.js';
 import { load3DComponents, threeDLinks } from './components/3D/components/components.js';
+import { loadSoftwareComponents, softwareLinks } from './components/software/components/components.js';
 
 const views = document.getElementById('views');
 const status = document.getElementById('view-status');
@@ -22,7 +23,7 @@ let activePage;
 
 const routes = {
   cv: {
-    links: [...cvLinks, { label: 'Edición', href: '?page=edicion', project: true }, { label: '3D', href: '?page=3d', project: true }],
+    links: [...cvLinks, { label: 'Edición', href: '?page=edicion', project: true }, { label: '3D', href: '?page=3d', project: true }, { label: 'Software', href: '?page=software', project: true }],
     brandHref: '#cv-perfil',
     async load(container) {
       const response = await fetch(new URL('./components/CV/CV.html', import.meta.url));
@@ -79,6 +80,27 @@ const routes = {
           document.head.append(stylesheet);
         }),
         load3DComponents(container),
+      ]);
+    },
+  },
+  software: {
+    links: [...softwareLinks, { label: 'VOLVER', href: '?page=cv' }],
+    brandHref: '#software-perfil',
+    async load(container) {
+      const response = await fetch(new URL('./components/software/software.html', import.meta.url));
+      if (!response.ok) throw new Error(`No se pudo cargar Software: ${response.status}`);
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      container.append(page.querySelector('main'), page.querySelector('site-footer'));
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = new URL('./components/software/software.css', import.meta.url).href;
+      await Promise.all([
+        new Promise((resolve, reject) => {
+          stylesheet.addEventListener('load', resolve, { once: true });
+          stylesheet.addEventListener('error', () => reject(new Error('No se pudieron cargar los estilos de Software')), { once: true });
+          document.head.append(stylesheet);
+        }),
+        loadSoftwareComponents(container),
       ]);
     },
   },

@@ -1,0 +1,26 @@
+.software-experience {
+  --toolbar-background: var(--green);
+  --toolbar-text-color: var(--paper);
+  --toolbar-logo-color: var(--paper);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.software-experience .eyebrow { color: var(--paper); }
+
+.software-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 30px;
+  padding: 28px 0;
+  border-top: 1px solid currentColor;
+}
+
+.software-entry h2,
+.software-entry p { margin: 0 0 10px; }
+.software-entry h2 { font: 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--serif); }
+.software-entry ul { margin: 14px 0 0; padding-left: 1.2em; }
+
+@media (max-width: 800px) {
+  .software-entry { grid-template-columns: 1fr; gap: 12px; }
+}
