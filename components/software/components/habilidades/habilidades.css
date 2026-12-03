@@ -1,0 +1,23 @@
+.software-skills {
+  --toolbar-background: var(--indigo);
+  --toolbar-text-color: var(--paper);
+  --toolbar-logo-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.software-skills .eyebrow { color: var(--indigo); }
+.software-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+.software-skills-grid article { border-top: 1px solid currentColor; padding-top: 20px; }
+.software-skills-grid h3 { margin: 0; font: 400 1.5rem var(--serif); }
+
+@media (max-width: 800px) {
+  .software-skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .software-skills-grid { grid-template-columns: 1fr; }
+}

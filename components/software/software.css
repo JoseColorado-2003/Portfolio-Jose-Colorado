@@ -1,0 +1,27 @@
+software-perfil-section,
+software-experiencia-section,
+software-habilidades-section {
+  display: block;
+}
+
+.software-section {
+  min-height: 100vh;
+  padding: 105px 0;
+  overflow-x: clip;
+}
+
+.software-heading {
+  margin-bottom: 48px;
+}
+
+.software-heading h1,
+.software-heading h2 {
+  margin: 12px 0 0;
+  font: 400 clamp(2.6rem, 6vw, 5rem)/.98 var(--serif);
+  letter-spacing: -.045em;
+}
+
+@media (max-width: 800px) {
+  .software-section { padding: 115px 0 80px; }
+  .software-heading { margin-bottom: 35px; }
+}

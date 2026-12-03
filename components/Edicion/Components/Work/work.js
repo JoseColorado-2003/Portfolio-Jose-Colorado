@@ -172,4 +172,17 @@ workCards.forEach((card) => {
     toggleWorkCard(card);
   });
 
+  const fullscreenBtn = card.querySelector('.btn-fullscreen');
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const video = card.querySelector('video');
+      if (video && video.requestFullscreen) {
+        video.requestFullscreen().catch((err) => {
+          console.warn('No se pudo abrir pantalla completa:', err);
+        });
+      }
+    });
+  }
+
 });

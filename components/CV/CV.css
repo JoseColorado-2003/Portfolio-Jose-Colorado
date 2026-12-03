@@ -15,6 +15,7 @@ cv-habilidades-section {
 .cv-section {
   min-height: 100vh;
   padding: 105px 0;
+  overflow-x: clip;
 }
 
 .cv-heading {

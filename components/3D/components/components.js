@@ -37,6 +37,9 @@ class ThreeDComponent extends HTMLElement {
       stylesheetLoaded,
     ]).then(([markup]) => {
       this.innerHTML = markup;
+      this.querySelectorAll('[src]').forEach((element) => {
+        element.setAttribute('src', new URL(element.getAttribute('src'), new URL('../../', import.meta.url)).href);
+      });
       if (name === 'proyectos') initProyectos(this);
     });
   }
