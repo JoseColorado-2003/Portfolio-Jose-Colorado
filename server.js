@@ -246,8 +246,7 @@ async function startApp(loading) {
     if (transition) transition.skipTransition();
     const page = currentRoute();
     const route = routes[page];
-    status.textContent = 'Cargando contenido…';
-    status.hidden = false;
+    status.hidden = true;
 
     if (!loads[page]) {
       const container = document.createElement('div');
@@ -347,6 +346,7 @@ async function startApp(loading) {
       app.inert = false;
       app.hidden = false;
       status.textContent = 'No se pudo cargar la vista. Recarga la página para volver a intentarlo.';
+      status.hidden = false;
     }
   }
 
@@ -410,6 +410,8 @@ if (document.getElementById('app')) {
     const app = document.getElementById('app');
     app.inert = false;
     app.hidden = false;
-    document.getElementById('view-status').textContent = 'No se pudo cargar la vista. Recarga la página para volver a intentarlo.';
+    const status = document.getElementById('view-status');
+    status.textContent = 'No se pudo cargar la vista. Recarga la página para volver a intentarlo.';
+    status.hidden = false;
   });
 }
