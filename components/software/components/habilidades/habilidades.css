@@ -12,12 +12,18 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
 }
-.software-skills-grid article { border-top: 1px solid currentColor; padding-top: 20px; }
-.software-skills-grid h3 { margin: 0; font: 400 1.5rem var(--serif); }
+.software-skills-grid article { min-height: 185px; padding: 28px; }
+.software-skills-grid h3 { margin: 24px 0 8px; font: 700 1.55rem var(--serif); color: var(--green); }
+.software-skills-grid small { font-size: .7rem; }
+.software-skills-grid p { margin: 0; font-size: .86rem; }
 
 @media (max-width: 800px) {
   .software-skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 700px) {
+  .software-skills-grid article { min-height: auto; padding: 18px 16px; }
+}
 @media (max-width: 480px) {
   .software-skills-grid { grid-template-columns: 1fr; }
+  .software-skills-grid article { min-height: 150px; }
 }

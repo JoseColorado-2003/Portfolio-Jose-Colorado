@@ -1,4 +1,5 @@
 .cv-profile {
+  --cv-focus-blur: 8px;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -19,6 +20,7 @@
   font: 400 clamp(2.8rem, 6vw, 5rem)/1.05 var(--serif);
   letter-spacing: -.05em;
 }
+.cv-profile h1 span { display: block; }
 .cv-profile p { max-width: 600px; }
 .cv-profile-role { color: var(--indigo); font-size: 1.2rem; }
 .cv-profile-art { display: flex; justify-content: center; }
@@ -28,8 +30,27 @@
   filter: drop-shadow(3px 0 0 var(--brown)) drop-shadow(-3px 0 0 var(--brown)) drop-shadow(0 3px 0 var(--brown)) drop-shadow(0 -3px 0 var(--brown));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .cv-profile-entrance {
+    animation: cv-focus-in var(--cv-focus-duration, .8s) cubic-bezier(.16, 1, .3, 1) var(--cv-focus-delay, 0s) backwards;
+  }
+  .cv-profile h1 span:nth-child(2) { --cv-focus-delay: .15s; }
+  .cv-profile .eyebrow { --cv-focus-delay: .4s; --cv-focus-duration: .9s; }
+  .cv-profile-role { --cv-focus-delay: .95s; --cv-focus-duration: 1s; }
+  .cv-profile-copy { --cv-focus-delay: 1.05s; --cv-focus-duration: 1.05s; }
+  .cv-profile .btn { --cv-focus-delay: 1.2s; --cv-focus-duration: 1.1s; }
+  .cv-profile-art { --cv-focus-delay: 1.3s; --cv-focus-duration: 1.2s; }
+  .cv-profile .btn:focus-visible { animation: none; }
+  html.route-reveal-active .cv-profile-entrance { animation-play-state: paused; }
+}
+
+@keyframes cv-focus-in {
+  from { opacity: 0; filter: blur(var(--cv-focus-blur)); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
 @media (max-width: 800px) {
-  .cv-profile { padding: 115px 0 60px; }
+  .cv-profile { --cv-focus-blur: 3px; padding: 115px 0 60px; }
   .cv-profile-grid { grid-template-columns: 1fr; }
   .cv-profile-art img { width: min(100%, 350px); }
 }
