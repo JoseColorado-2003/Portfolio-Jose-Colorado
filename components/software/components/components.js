@@ -1,5 +1,5 @@
 import { loadSharedContact } from '../../Contact/contact.js';
-import { initScrollReveal } from '../../scroll-reveal.js';
+import { initScrollReveal } from '../../../server.js';
 
 const componentFolders = {
   'software-perfil-section': 'perfil',

@@ -1,6 +1,6 @@
 import { initProyectos } from './proyectos/proyectos.js';
 import { loadSharedContact } from '../../Contact/contact.js';
-import { initScrollReveal } from '../../scroll-reveal.js';
+import { initScrollReveal } from '../../../server.js';
 
 const componentFolders = {
   'three-inicio-section': 'inicio',
