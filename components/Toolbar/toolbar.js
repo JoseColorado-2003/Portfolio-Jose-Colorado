@@ -11,6 +11,9 @@ export const homeLinks = [
 export async function initToolbar(host, initialConfig) {
   const htmlUrl = new URL('./toolbar.html', import.meta.url);
   const cssUrl = new URL('./toolbar.css', import.meta.url);
+  const toolbarVersion = '2';
+  htmlUrl.searchParams.set('v', toolbarVersion);
+  cssUrl.searchParams.set('v', toolbarVersion);
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = cssUrl.href;
