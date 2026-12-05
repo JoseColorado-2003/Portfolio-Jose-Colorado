@@ -1,5 +1,6 @@
 import { loadSharedContact } from '../../Contact/contact.js';
 import { initScrollReveal } from '../../../server.js';
+import { initMarquees } from '../../marquee.js';
 
 const componentFolders = {
   'hero-section': 'Hero',
@@ -85,7 +86,9 @@ instagramScript.async = true;
 instagramScript.src = 'https://www.instagram.com/embed.js';
 document.body.append(instagramScript);
 
-initScrollReveal(document.querySelector('hero-section').closest('main').parentElement);
+const portfolio = document.querySelector('hero-section').closest('main').parentElement;
+initMarquees(portfolio);
+initScrollReveal(portfolio);
 
 await Promise.all([
   import('./Niches/niches.js'),

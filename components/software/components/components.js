@@ -1,5 +1,6 @@
 import { loadSharedContact } from '../../Contact/contact.js';
 import { initScrollReveal } from '../../../server.js';
+import { initMarquees } from '../../marquee.js';
 
 const componentFolders = {
   'software-perfil-section': 'perfil',
@@ -51,6 +52,7 @@ Object.keys(componentFolders).forEach((tagName) => {
 export async function loadSoftwareComponents(container) {
   const components = container.querySelectorAll(Object.keys(componentFolders).join(','));
   await Promise.all([...Array.from(components, (component) => component.loadPromise), loadSharedContact(container)]);
+  initMarquees(container);
   initScrollReveal(container);
 }
 

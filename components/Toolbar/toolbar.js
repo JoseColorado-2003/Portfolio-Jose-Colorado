@@ -1,5 +1,5 @@
 export const homeLinks = [
-  { label: 'Sobre mí', href: '#sobre-mi' },
+  { label: 'Inicio', href: '#inicio' },
   { label: 'Nichos', href: '#nichos' },
   { label: 'Servicios', href: '#formatos' },
   { label: 'Portfolio', href: '#trabajos' },
