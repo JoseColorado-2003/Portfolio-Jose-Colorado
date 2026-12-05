@@ -8,4 +8,6 @@ Este sitio reúne mi hoja de vida y mis proyectos de desarrollo de software, cre
 - Portafolio 3D: proyectos y un visor interactivo para explorar modelos.
 - Contacto: correo, Instagram, TikTok y WhatsApp.
 
+El perfil del CV aparece progresivamente; con movimiento reducido se muestra de inmediato.
+
 Visita el sitio: https://josecolorado-2003.github.io/Portfolio-Jose-Colorado/

@@ -8,7 +8,6 @@ const revealSelectors = [
   '.experience-card',
   '.price-row',
   '.terms',
-  '.cv-profile-grid > *',
   '.cv-heading',
   '.cv-entry',
   '.cv-skills-grid',
