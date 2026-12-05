@@ -1,4 +1,4 @@
-import { projects } from '../../projects.js';
+import { projects } from '../../3D.js';
 
 let viewerLibrary;
 function loadViewer() {

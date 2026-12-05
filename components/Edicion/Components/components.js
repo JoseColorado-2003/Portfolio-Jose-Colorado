@@ -1,6 +1,5 @@
 import { loadSharedContact } from '../../Contact/contact.js';
-import { initScrollReveal } from '../../../server.js';
-import { initMarquees } from '../../marquee.js';
+import { initMarquees, initScrollReveal } from '../../../server.js';
 
 const componentFolders = {
   'hero-section': 'Hero',
