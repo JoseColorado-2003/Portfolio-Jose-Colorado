@@ -49,11 +49,71 @@ Object.keys(componentFolders).forEach((tagName) => {
   customElements.define(tagName, class extends SoftwareComponent {});
 });
 
+function initSoftwareTitle(container) {
+  const title = container.querySelector('#software-perfil .project-hero-title');
+  if (!title) return;
+
+  const parts = Array.from(title.querySelectorAll('[data-scramble-part]'), (element) => ({
+    element,
+    characters: Array.from(element.textContent),
+  }));
+  const letters = parts.reduce((count, part) => count + part.characters.filter((character) => /\p{L}/u.test(character)).length, 0);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || !letters) return;
+
+  const start = () => {
+    if (reducedMotion.matches) return;
+    const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    const started = performance.now();
+    let timer;
+    const finish = () => {
+      clearInterval(timer);
+      parts.forEach(({ element, characters }) => { element.textContent = characters.join(''); });
+      reducedMotion.removeEventListener('change', onMotionChange);
+    };
+    const onMotionChange = () => {
+      if (reducedMotion.matches) finish();
+    };
+    const update = () => {
+      const locked = Math.floor(Math.max(0, performance.now() - started - 150) / 80);
+      if (locked >= letters) {
+        finish();
+        return;
+      }
+      let index = 0;
+      parts.forEach(({ element, characters }) => {
+        element.textContent = characters.map((character) => {
+          if (!/\p{L}/u.test(character)) return character;
+          if (index++ < locked) return character;
+          const choices = alphabet.replace(character.toLowerCase(), '');
+          const randomLetter = choices[Math.floor(Math.random() * choices.length)];
+          return character === character.toUpperCase() ? randomLetter.toUpperCase() : randomLetter;
+        }).join('');
+      });
+    };
+    reducedMotion.addEventListener('change', onMotionChange);
+    update();
+    timer = setInterval(update, 65);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    start();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    start();
+  });
+  observer.observe(title);
+}
+
 export async function loadSoftwareComponents(container) {
   const components = container.querySelectorAll(Object.keys(componentFolders).join(','));
   await Promise.all([...Array.from(components, (component) => component.loadPromise), loadSharedContact(container)]);
   initMarquees(container);
   initScrollReveal(container);
+  initSoftwareTitle(container);
 }
 
 if (document.body.dataset.view === 'software') {
