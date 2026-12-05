@@ -270,7 +270,7 @@ filterButtons.forEach((button) => {
     } else {
       url.searchParams.delete('nicho');
     }
-    window.history.replaceState({}, '', url);
+    window.history.replaceState(window.history.state, '', url);
   });
 });
 
@@ -291,7 +291,7 @@ document.addEventListener('click', (event) => {
   const url = new URL(window.location.href);
   url.hash = 'trabajos';
   url.searchParams.set('nicho', filter);
-  window.history.replaceState({}, '', url);
+  window.history.replaceState(window.history.state, '', url);
 
   const workSection = document.getElementById('trabajos');
   if (workSection) {

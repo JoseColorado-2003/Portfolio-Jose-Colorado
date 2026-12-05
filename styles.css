@@ -32,6 +32,77 @@ body {
   line-height: 1.6;
 }
 
+#view-status:not([hidden]) {
+  position: fixed;
+  z-index: 100;
+  right: 1rem;
+  bottom: 1rem;
+  padding: .5rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html.route-reveal-active::view-transition-group(root) {
+  animation-duration: 1.2s;
+}
+
+html.route-reveal-active::view-transition-old(root),
+html.route-reveal-active::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.route-reveal-active::view-transition-new(root) {
+  animation: route-reveal-open 1.2s ease-in-out both;
+}
+
+html.route-reveal-active.route-reveal-back::view-transition-new(root) {
+  z-index: 0;
+  animation: none;
+}
+
+html.route-reveal-active.route-reveal-back::view-transition-old(root) {
+  z-index: 1;
+  animation: route-reveal-close 1.2s ease-in-out both;
+}
+
+@keyframes route-reveal-open {
+  from { clip-path: circle(0 at var(--route-reveal-x) var(--route-reveal-y)); }
+  to { clip-path: circle(var(--route-reveal-radius) at var(--route-reveal-x) var(--route-reveal-y)); }
+}
+
+@keyframes route-reveal-close {
+  from { clip-path: circle(var(--route-reveal-radius) at var(--route-reveal-x) var(--route-reveal-y)); }
+  to { clip-path: circle(0 at var(--route-reveal-x) var(--route-reveal-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.route-reveal-active::view-transition-group(root) {
+    animation-duration: .2s;
+  }
+
+  html.route-reveal-active::view-transition-old(root),
+  html.route-reveal-active.route-reveal-back::view-transition-old(root) {
+    animation: route-fade-out .2s ease both;
+  }
+
+  html.route-reveal-active::view-transition-new(root),
+  html.route-reveal-active.route-reveal-back::view-transition-new(root) {
+    z-index: 1;
+    animation: route-fade-in .2s ease both;
+  }
+}
+
+@keyframes route-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes route-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 .scroll-reveal-item.scroll-reveal-item {
   opacity: 0;
   transform: translate3d(48px, 0, 0);
