@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="is-loading">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,12 +22,13 @@
     <link rel="stylesheet" href="./styles.css">
     <link rel="icon" type="image/x-icon" href="./Assets/Icon/Logo.ico">
   </head>
-  <body>
+  <body class="is-loading">
     <div class="loading-page is-loading">
       <div class="loading-screen">
-        <div class="loading-logo" role="img" aria-label="Cargando"></div>
+        <div class="loading-logo" role="img" aria-label="Logotipo de José Miguel Colorado"></div>
         <div id="loading-status" class="loading-status" role="status">Cargando…</div>
       </div>
+      <div class="loading-wipe" aria-hidden="true"></div>
     </div>
     <div id="app" hidden>
       <site-header></site-header>
@@ -35,6 +36,11 @@
       <div id="views"></div>
     </div>
     <noscript>
+      <style>
+        html.is-loading { scrollbar-gutter: auto; }
+        body.is-loading { overflow: auto; }
+        .loading-page { position: relative; }
+      </style>
       <p class="loading-fallback">Activa JavaScript para ver el CV o <a href="./components/Edicion/Edicion.html">entra al portafolio</a>.</p>
     </noscript>
     <script type="module" src="./server.js"></script>

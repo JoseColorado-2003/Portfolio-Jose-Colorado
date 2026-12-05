@@ -22,6 +22,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.is-loading {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background: var(--paper);
@@ -30,6 +34,10 @@ body {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.6;
+}
+
+body.is-loading {
+  overflow: hidden;
 }
 
 .marquee-ready.marquee-ready {
@@ -226,6 +234,9 @@ textarea {
 }
 
 .loading-page {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
@@ -241,7 +252,6 @@ textarea {
 
 .loading-page.is-loading {
   overflow: hidden;
-  animation: loading-background 5s ease-in-out forwards;
 }
 
 .loading-logo {
@@ -253,8 +263,34 @@ textarea {
   mask: url('./Assets/Images/SVGs/Logo.svg') center / contain no-repeat;
 }
 
-.is-loading .loading-logo {
-  animation: loading-movement 5s ease-in-out forwards, loading-colors 5s linear forwards;
+.loading-logo.is-ready {
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.loading-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-logo-outline path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loading-logo-fill { color: var(--red); }
+
+.loading-wipe {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: inset(50% 100% 50% 0);
+  pointer-events: none;
 }
 
 .loading-status {
@@ -275,52 +311,14 @@ textarea {
   text-decoration: underline;
 }
 
-@keyframes loading-movement {
-  0% {
-    opacity: 0;
-    transform: translateY(60vh) scale(1);
-  }
-  8% {
-    opacity: 1;
-  }
-  70%, 80% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  94%, 100% {
-    opacity: 0;
-    transform: translateY(0) scale(24);
-  }
-}
-
-@keyframes loading-colors {
-  0% {
-    background-color: var(--paper);
-  }
-  14% {
-    background-color: var(--muted);
-  }
-  28% {
-    background-color: var(--indigo);
-  }
-  42% {
-    background-color: var(--green);
-  }
-  56% {
-    background-color: var(--brown);
-  }
-  70%, 100% {
-    background-color: var(--red);
-  }
-}
-
-@keyframes loading-background {
-  0%, 62% {
-    background-color: var(--ink);
-  }
-  70%, 100% {
-    background-color: var(--paper);
-  }
+.loading-status.loading-error {
+  position: static;
+  width: auto;
+  height: auto;
+  margin-top: 16px;
+  clip: auto;
+  white-space: normal;
+  text-align: center;
 }
 
 .btn {
@@ -477,16 +475,6 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-page.is-loading,
-  .is-loading .loading-logo {
-    animation: none;
-  }
-
-  .loading-page {
-    background: var(--paper);
-    color: var(--ink);
-  }
-
   .btn,
   .niche-button,
   .auth-form button {

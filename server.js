@@ -1,3 +1,5 @@
+import { initLoading } from './components/loading/loading.js';
+
 const revealSelectors = [
   '.wrap > .head',
   '.hero-grid > *',
@@ -40,7 +42,7 @@ export function initScrollReveal(container) {
   });
 }
 
-async function startApp() {
+async function startApp(loading) {
   const [
     { initToolbar, homeLinks },
     { loadCVComponents, cvLinks },
@@ -57,13 +59,6 @@ async function startApp() {
   const status = document.getElementById('view-status');
   const app = document.getElementById('app');
   const loadingPage = document.querySelector('.loading-page');
-  const intro = Promise.all(
-    loadingPage.getAnimations()
-      .filter((animation) => animation.animationName === 'loading-background')
-      .map((animation) => animation.finished.catch((error) => {
-        if (error.name !== 'AbortError') throw error;
-      }))
-  );
   const containers = {};
   const loads = {};
   let navigation = 0;
@@ -201,7 +196,23 @@ async function startApp() {
         toolbarPromise = initToolbar(document.querySelector('site-header'), config);
       }
       toolbar = await toolbarPromise;
-      await intro;
+      await loading.finished;
+      if (request !== navigation) return;
+      const positionView = () => {
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (reveal?.restore) window.scrollTo({ top: reveal.restore.y, left: reveal.restore.x, behavior: 'instant' });
+        else if (target && containers[page].contains(target)) target.scrollIntoView({ behavior: 'instant' });
+        else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      };
+      if (!activePage) {
+        Object.entries(containers).forEach(([name, container]) => { container.hidden = name !== page; });
+        status.hidden = true;
+        app.inert = true;
+        app.hidden = false;
+        toolbar.configure(config);
+        positionView();
+        await loading.reveal();
+      }
       if (request !== navigation) return;
       const entry = history.state?.routeReveal;
       const updateView = () => {
@@ -216,13 +227,14 @@ async function startApp() {
         activePage = page;
         activeEntry = entry;
         status.hidden = true;
+        loading.destroy();
         loadingPage.remove();
+        document.documentElement.classList.remove('is-loading');
+        document.body.classList.remove('is-loading');
+        app.inert = false;
         app.hidden = false;
         toolbar.configure(config);
-        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        if (reveal?.restore) window.scrollTo({ top: reveal.restore.y, left: reveal.restore.x, behavior: 'instant' });
-        else if (target && containers[page].contains(target)) target.scrollIntoView({ behavior: 'instant' });
-        else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        positionView();
       };
 
       if (reveal && activePage && activePage !== page && document.startViewTransition) {
@@ -250,7 +262,11 @@ async function startApp() {
       if (request !== navigation) return;
       if (!toolbar) toolbarPromise = null;
       console.error(error);
+      loading.destroy();
       loadingPage.remove();
+      document.documentElement.classList.remove('is-loading');
+      document.body.classList.remove('is-loading');
+      app.inert = false;
       app.hidden = false;
       status.textContent = 'No se pudo cargar la vista. Recarga la página para volver a intentarlo.';
     }
@@ -306,10 +322,16 @@ async function startApp() {
 }
 
 if (document.getElementById('app')) {
-  startApp().catch((error) => {
+  const loading = initLoading(document.querySelector('.loading-page'));
+  startApp(loading).catch((error) => {
     console.error(error);
+    loading.destroy();
     document.querySelector('.loading-page').remove();
-    document.getElementById('app').hidden = false;
+    document.documentElement.classList.remove('is-loading');
+    document.body.classList.remove('is-loading');
+    const app = document.getElementById('app');
+    app.inert = false;
+    app.hidden = false;
     document.getElementById('view-status').textContent = 'No se pudo cargar la vista. Recarga la página para volver a intentarlo.';
   });
 }
