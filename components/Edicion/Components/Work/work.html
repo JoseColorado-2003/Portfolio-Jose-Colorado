@@ -15,7 +15,10 @@
       <button class="work-filter" type="button" data-filter="lifestyle">Lifestyle</button>
       <button class="work-filter" type="button" data-filter="eventos">Eventos</button>
     </div>
-    <div class="work-grid">
+    <div class="work-carousel" role="region" aria-roledescription="carrusel" aria-label="Videos del portafolio" tabindex="0">
+      <div class="work-carousel-scene">
+        <div class="work-carousel-tilt">
+          <div class="work-grid">
       <article class="tarjeta-trabajo" data-nicho="gastronomia">
         <div class="portada-video">
           <video autoplay muted loop playsinline preload="metadata" aria-label="Video de gastronomía 1">
@@ -81,7 +84,7 @@
           <button class="btn-fullscreen" type="button" aria-label="Ver en pantalla completa">Ver completo</button>
         </div>
       </article>
-      <article class="tarjeta-trabajo tarjeta-grande" data-nicho="eventos">
+      <article class="tarjeta-trabajo" data-nicho="eventos">
         <div class="portada-video">
           <video autoplay muted loop playsinline preload="metadata" aria-label="Video Making Off MultiFest">
             <source src="../../Assets/Videos/Making Off.mp4" type="video/mp4">
@@ -94,6 +97,15 @@
           <button class="btn-fullscreen" type="button" aria-label="Ver en pantalla completa">Ver completo</button>
         </div>
       </article>
+            <p class="work-carousel-empty" role="status" hidden>No hay contenido disponible en esta categoría.</p>
+          </div>
+        </div>
+      </div>
+      <div class="work-carousel-controls">
+        <button class="work-carousel-prev" type="button" aria-label="Video anterior">&#8592;</button>
+        <span class="work-carousel-position"></span>
+        <button class="work-carousel-next" type="button" aria-label="Video siguiente">&#8594;</button>
+      </div>
     </div>
   </div>
 </section>

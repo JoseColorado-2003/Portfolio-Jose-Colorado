@@ -3,7 +3,7 @@ const revealSelectors = [
   '.hero-grid > *',
   '.niche',
   '.format',
-  '.tarjeta-trabajo',
+  '.work-carousel',
   '.value-item',
   '.experience-card',
   '.price-row',

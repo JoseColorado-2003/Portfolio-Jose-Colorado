@@ -149,10 +149,6 @@ pricing-section {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .work-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .experience-grid {
     grid-template-columns: 1fr;
   }
@@ -182,10 +178,6 @@ pricing-section {
 
   .format {
     min-height: 150px;
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr;
   }
 
   .contact-list {
