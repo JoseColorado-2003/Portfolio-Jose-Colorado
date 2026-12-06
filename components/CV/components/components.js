@@ -1,5 +1,6 @@
 import { loadSharedContact } from '../../Contact/contact.js';
 import { initMarquees, initScrollReveal } from '../../../server.js';
+import { initExperience } from './experiencia/experiencia.js';
 
 const componentFolders = {
   'cv-perfil-section': 'perfil',
@@ -62,6 +63,7 @@ Object.keys(componentFolders).forEach((tagName) => {
 export async function loadCVComponents(container) {
   const components = container.querySelectorAll(Object.keys(componentFolders).join(','));
   await Promise.all([...Array.from(components, (component) => component.loadPromise), loadSharedContact(container)]);
+  initExperience(container);
   initMarquees(container);
   initScrollReveal(container);
 }
