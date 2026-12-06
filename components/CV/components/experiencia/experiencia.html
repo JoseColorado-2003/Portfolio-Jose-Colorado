@@ -4,30 +4,36 @@
       <div class="eyebrow">01 / Mi trabajo</div>
       <h2>Experiencia y proyectos</h2>
     </div>
-    <div class="cv-project-grid">
-      <article class="cv-entry">
-        <div>
-          <h3>Edición</h3>
-          <p>Contenido audiovisual y creación de historias.</p>
-        </div>
-        <div class="cv-project-action">
-          <a class="btn cv-project-link" href="../Edicion/Edicion.html" data-project-view="edicion" aria-label="Saber más sobre Edición">Saber más</a>
-        </div>
-      </article>
-      <article class="cv-entry">
-        <div>
-          <h3>3D</h3>
-          <p>Modelado y exploración de ideas en tres dimensiones.</p>
-        </div>
-        <div class="cv-project-action"><a class="btn cv-project-link" href="../3D/3D.html" data-project-view="3d" aria-label="Saber más sobre 3D">Saber más</a></div>
-      </article>
-      <article class="cv-entry">
-        <div>
-          <h3>Software</h3>
-          <p>Desarrollo de aplicaciones y soluciones digitales.</p>
-        </div>
-        <div class="cv-project-action"><a class="btn cv-project-link" href="../software/software.html" data-project-view="software" aria-label="Saber más sobre Software">Saber más</a></div>
-      </article>
+    <div class="cv-projects" data-projects>
+      <button class="cv-project-toggle" type="button" aria-expanded="false" aria-controls="cv-project-list" hidden>
+        <span class="cv-project-toggle-hint">EXPLORAR PROYECTOS</span>
+      </button>
+      <div class="cv-project-grid" id="cv-project-list">
+        <article class="cv-entry">
+          <div>
+            <h3>Edición</h3>
+            <p>Contenido audiovisual y creación de historias.</p>
+          </div>
+          <div class="cv-project-action">
+            <a class="btn cv-project-link" href="../Edicion/Edicion.html" data-project-view="edicion" aria-label="Saber más sobre Edición">Saber más</a>
+          </div>
+        </article>
+        <article class="cv-entry">
+          <div>
+            <h3>3D</h3>
+            <p>Modelado y exploración de ideas en tres dimensiones.</p>
+          </div>
+          <div class="cv-project-action"><a class="btn cv-project-link" href="../3D/3D.html" data-project-view="3d" aria-label="Saber más sobre 3D">Saber más</a></div>
+        </article>
+        <article class="cv-entry">
+          <div>
+            <h3>Software</h3>
+            <p>Desarrollo de aplicaciones y soluciones digitales.</p>
+          </div>
+          <div class="cv-project-action"><a class="btn cv-project-link" href="../software/software.html" data-project-view="software" aria-label="Saber más sobre Software">Saber más</a></div>
+        </article>
+      </div>
+      <button class="btn cv-project-close" type="button" aria-controls="cv-project-list">Cerrar proyectos</button>
     </div>
   </div>
 </section>
