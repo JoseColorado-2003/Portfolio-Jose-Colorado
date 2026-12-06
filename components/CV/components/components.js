@@ -1,6 +1,7 @@
 import { loadSharedContact } from '../../Contact/contact.js';
 import { initMarquees, initScrollReveal } from '../../../server.js';
 import { initExperience } from './experiencia/experiencia.js';
+import { initBirretes } from './educacion/birretes/birretes.js';
 
 const componentFolders = {
   'cv-perfil-section': 'perfil',
@@ -66,6 +67,7 @@ export async function loadCVComponents(container) {
   initExperience(container);
   initMarquees(container);
   initScrollReveal(container);
+  await initBirretes(container);
 }
 
 if (document.body.dataset.view === 'cv') {

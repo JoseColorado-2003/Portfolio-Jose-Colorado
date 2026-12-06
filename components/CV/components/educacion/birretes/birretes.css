@@ -1,0 +1,55 @@
+.cv-education { position: relative; overflow: clip; }
+.cv-education > .wrap { position: relative; z-index: 1; }
+.cv-graduation-caps { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cv-cap-definitions { position: absolute; width: 0; height: 0; }
+.cv-graduation-cap {
+  position: absolute;
+  bottom: -100px;
+  width: calc(clamp(48px, 7vw, 88px) * var(--cap-scale, 1));
+  height: auto;
+  opacity: 0;
+}
+.cv-graduation-cap-1 { left: 5%; --cap-drift: 28px; --cap-delay: 0s; --cap-duration: 1.8s; --cap-scale: 1.1; --cap-angle: 60deg; }
+.cv-graduation-cap-2 { left: 22%; --cap-drift: -35px; --cap-delay: .35s; --cap-duration: 2.2s; --cap-scale: .7; --cap-angle: -50deg; }
+.cv-graduation-cap-3 { left: 40%; --cap-drift: 24px; --cap-delay: .1s; --cap-duration: 2.5s; --cap-scale: .9; --cap-angle: 75deg; }
+.cv-graduation-cap-4 { left: 58%; --cap-drift: -25px; --cap-delay: .5s; --cap-duration: 1.9s; --cap-scale: 1.2; --cap-angle: -65deg; }
+.cv-graduation-cap-5 { left: 76%; --cap-drift: 35px; --cap-delay: .15s; --cap-duration: 2.1s; --cap-scale: .8; --cap-angle: 40deg; }
+.cv-graduation-cap-6 { left: 90%; --cap-drift: -30px; --cap-delay: .45s; --cap-duration: 2.6s; --cap-scale: 1; --cap-angle: -80deg; }
+.cv-graduation-cap-7 { left: 13%; --cap-drift: -18px; --cap-delay: .2s; --cap-duration: 2.6s; --cap-scale: .75; --cap-angle: -35deg; }
+.cv-graduation-cap-8 { left: 33%; --cap-drift: 42px; --cap-delay: .6s; --cap-duration: 1.8s; --cap-scale: 1.05; --cap-angle: 95deg; }
+.cv-graduation-cap-9 { left: 48%; --cap-drift: -40px; --cap-delay: .3s; --cap-duration: 2s; --cap-scale: .65; --cap-angle: -70deg; }
+.cv-graduation-cap-10 { left: 68%; --cap-drift: 20px; --cap-delay: .05s; --cap-duration: 2.4s; --cap-scale: 1.15; --cap-angle: 55deg; }
+.cv-graduation-cap-11 { left: 84%; --cap-drift: -20px; --cap-delay: .55s; --cap-duration: 2.2s; --cap-scale: .7; --cap-angle: -45deg; }
+.cv-graduation-cap-12 { left: 2%; --cap-drift: 45px; --cap-delay: .4s; --cap-duration: 2.5s; --cap-scale: .8; --cap-angle: 80deg; }
+.cv-graduation-cap-13 { left: 27%; --cap-drift: -28px; --cap-delay: .1s; --cap-duration: 1.9s; --cap-scale: 1.2; --cap-angle: -90deg; }
+.cv-graduation-cap-14 { left: 53%; --cap-drift: 36px; --cap-delay: .65s; --cap-duration: 2.4s; --cap-scale: .8; --cap-angle: 35deg; }
+.cv-graduation-cap-15 { left: 72%; --cap-drift: -38px; --cap-delay: .25s; --cap-duration: 1.8s; --cap-scale: 1; --cap-angle: -60deg; }
+.cv-graduation-cap-16 { left: 18%; --cap-drift: 30px; --cap-delay: .7s; --cap-duration: 2.1s; --cap-scale: .9; --cap-angle: 70deg; }
+.cv-graduation-cap-17 { left: 37%; --cap-drift: -20px; --cap-delay: .45s; --cap-duration: 2.6s; --cap-scale: 1.1; --cap-angle: -40deg; }
+.cv-graduation-cap-18 { left: 87%; --cap-drift: -45px; --cap-delay: .3s; --cap-duration: 1.9s; --cap-scale: .75; --cap-angle: 85deg; }
+.cv-education .scroll-reveal-item.scroll-reveal-item { opacity: 1; transform: none; transition: none; }
+.cv-education.education-pending .scroll-reveal-item { opacity: 0; }
+.cv-education.education-celebrating .cv-graduation-cap {
+  animation: cv-cap-toss var(--cap-duration) var(--cap-delay) ease-out both;
+}
+.cv-education.education-celebrating .cv-heading,
+.cv-education.education-celebrating .cv-entry {
+  animation: cv-education-reveal .8s .4s ease both;
+}
+.cv-education.education-celebrating .cv-entry:nth-of-type(2) { animation-delay: .6s; }
+@keyframes cv-cap-toss {
+  0% { bottom: -100px; opacity: 0; transform: translateX(0) rotate(-30deg); }
+  12% { opacity: .8; }
+  80% { opacity: .8; }
+  100% { bottom: calc(100% + 10px); opacity: 0; transform: translateX(var(--cap-drift)) rotate(var(--cap-angle)); }
+}
+@keyframes cv-education-reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-education.education-pending .scroll-reveal-item { opacity: 1; }
+  .cv-education.education-celebrating .cv-graduation-cap,
+  .cv-education.education-celebrating .cv-heading,
+  .cv-education.education-celebrating .cv-entry { animation: none; }
+}
