@@ -3,9 +3,11 @@ export function initExperience(container) {
   if (!projects || projects.dataset.initialized) return;
 
   const toggle = projects.querySelector('.cv-project-toggle');
+  const closeButton = projects.querySelector('.cv-project-close');
   const grid = projects.querySelector('.cv-project-grid');
   const cards = Array.from(grid.querySelectorAll('.cv-entry'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 800px)');
   const angles = [0, -8, 8];
   let animations = [];
   let open = false;
@@ -14,6 +16,7 @@ export function initExperience(container) {
   function setOpen(nextOpen) {
     const previousOpen = open;
     const previousRects = cards.map((card) => card.getBoundingClientRect());
+    const previousSizes = cards.map((card) => ({ width: card.offsetWidth, height: card.offsetHeight }));
     animations.forEach((animation) => animation.cancel());
     animations = [];
     open = nextOpen;
@@ -32,7 +35,7 @@ export function initExperience(container) {
         const startAngle = previousOpen ? 0 : angles[index];
         const endAngle = open ? 0 : angles[index];
         return card.animate([
-          { transform: `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height}) rotate(${startAngle}deg)` },
+          { transform: `translate(${x}px, ${y}px) rotate(${startAngle}deg) scale(${previousSizes[index].width / card.offsetWidth}, ${previousSizes[index].height / card.offsetHeight})` },
           { transform: `rotate(${endAngle}deg)` },
         ], { duration: 650, easing: 'cubic-bezier(.22, .61, .36, 1)' });
       });
@@ -41,14 +44,14 @@ export function initExperience(container) {
 
   function close() {
     clearTimeout(timeout);
-    const restoreFocus = grid.contains(document.activeElement);
+    const restoreFocus = grid.contains(document.activeElement) || document.activeElement === closeButton;
     setOpen(false);
     if (restoreFocus) toggle.focus();
   }
 
   function scheduleClose() {
     clearTimeout(timeout);
-    if (!open || grid.contains(document.activeElement)) return;
+    if (!open || mobile.matches || grid.contains(document.activeElement)) return;
     timeout = setTimeout(close, 3000);
   }
 
@@ -57,6 +60,8 @@ export function initExperience(container) {
     if (event.detail === 0) grid.querySelector('a').focus();
     scheduleClose();
   });
+  closeButton.addEventListener('click', close);
+  mobile.addEventListener('change', scheduleClose);
   grid.addEventListener('focusin', () => clearTimeout(timeout));
   grid.addEventListener('focusout', () => setTimeout(scheduleClose, 0));
   projects.addEventListener('keydown', (event) => {
