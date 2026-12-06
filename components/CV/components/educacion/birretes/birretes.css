@@ -4,7 +4,7 @@
 .cv-cap-definitions { position: absolute; width: 0; height: 0; }
 .cv-graduation-cap {
   position: absolute;
-  bottom: -100px;
+  bottom: -130px;
   width: calc(clamp(48px, 7vw, 88px) * var(--cap-scale, 1));
   height: auto;
   opacity: 0;
@@ -27,10 +27,15 @@
 .cv-graduation-cap-16 { left: 18%; --cap-drift: 30px; --cap-delay: .7s; --cap-duration: 2.1s; --cap-scale: .9; --cap-angle: 70deg; }
 .cv-graduation-cap-17 { left: 37%; --cap-drift: -20px; --cap-delay: .45s; --cap-duration: 2.6s; --cap-scale: 1.1; --cap-angle: -40deg; }
 .cv-graduation-cap-18 { left: 87%; --cap-drift: -45px; --cap-delay: .3s; --cap-duration: 1.9s; --cap-scale: .75; --cap-angle: 85deg; }
+.cv-graduation-cap:nth-of-type(4n) { --cap-peak: .65; }
+.cv-graduation-cap:nth-of-type(4n + 1) { --cap-peak: .75; }
+.cv-graduation-cap:nth-of-type(4n + 2) { --cap-peak: .85; }
+.cv-graduation-cap:nth-of-type(4n + 3) { --cap-peak: .95; }
 .cv-education .scroll-reveal-item.scroll-reveal-item { opacity: 1; transform: none; transition: none; }
 .cv-education.education-pending .scroll-reveal-item { opacity: 0; }
 .cv-education.education-celebrating .cv-graduation-cap {
-  animation: cv-cap-toss var(--cap-duration) var(--cap-delay) ease-out both;
+  animation: cv-cap-toss calc(var(--cap-duration) * 1.5) var(--cap-delay) linear both,
+             cv-cap-spin calc(var(--cap-duration) * 1.5) var(--cap-delay) linear both;
 }
 .cv-education.education-celebrating .cv-heading,
 .cv-education.education-celebrating .cv-entry {
@@ -38,10 +43,15 @@
 }
 .cv-education.education-celebrating .cv-entry:nth-of-type(2) { animation-delay: .6s; }
 @keyframes cv-cap-toss {
-  0% { bottom: -100px; opacity: 0; transform: translateX(0) rotate(-30deg); }
-  12% { opacity: .8; }
-  80% { opacity: .8; }
-  100% { bottom: calc(100% + 10px); opacity: 0; transform: translateX(var(--cap-drift)) rotate(var(--cap-angle)); }
+  0% { bottom: -130px; opacity: 0; animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  8% { opacity: .8; }
+  50% { bottom: calc(100% * var(--cap-peak) - 48px); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  92% { opacity: .8; }
+  100% { bottom: -130px; opacity: 0; }
+}
+@keyframes cv-cap-spin {
+  from { transform: translateX(0) rotate(-30deg); }
+  to { transform: translateX(var(--cap-drift)) rotate(calc(var(--cap-angle) * 2)); }
 }
 @keyframes cv-education-reveal {
   from { opacity: 0; transform: translateY(20px); }
