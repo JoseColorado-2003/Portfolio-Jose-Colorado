@@ -6,6 +6,7 @@ const componentFolders = {
   'software-experiencia-section': 'experiencia',
   'software-habilidades-section': 'habilidades',
   'software-programas-section': 'programas',
+  'software-innovacion-section': 'innovacion',
 };
 
 export const softwareLinks = [
@@ -13,6 +14,7 @@ export const softwareLinks = [
   { label: 'Experiencia', href: '#software-experiencia' },
   { label: 'Habilidades', href: '#software-habilidades' },
   { label: 'Programas', href: '#software-programas' },
+  { label: 'Innovación', href: '#software-innovacion' },
   { label: 'Contacto', href: '#software-contacto' },
 ];
 

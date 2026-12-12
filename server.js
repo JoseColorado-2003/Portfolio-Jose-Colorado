@@ -98,6 +98,8 @@ const revealSelectors = [
   '.three-heading',
   '.three-work-grid > *',
   '.program-card',
+  '.innovation-heading',
+  '.innovation-card',
   '.contact > .wrap > .eyebrow',
   '.contact-grid > *',
 ];
