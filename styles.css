@@ -74,9 +74,9 @@ body {
   min-width: 0;
   min-height: 220px;
   padding: 28px;
-  border: 1px solid rgba(45, 68, 50, .2);
+  border: 1px solid var(--green);
   border-radius: 16px;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
 }
 

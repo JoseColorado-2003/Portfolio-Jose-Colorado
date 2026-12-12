@@ -53,7 +53,7 @@
   place-items: center;
   min-height: 380px;
   margin: 20px 0;
-  background: #d9d1c7;
+  background: var(--muted);
 }
 
 .three-placeholder {
@@ -80,7 +80,7 @@
 }
 
 .three-model-info {
-  border-top: 1px solid #ada398;
+  border-top: 1px solid var(--muted);
   padding-top: 20px;
 }
 
