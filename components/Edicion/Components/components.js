@@ -8,6 +8,7 @@ const componentFolders = {
   'work-section': 'Work',
   'value-section': 'Value',
   'experience-section': 'Experience',
+  'programs-section': 'Programs',
   'pricing-section': 'Pricing',
 };
 

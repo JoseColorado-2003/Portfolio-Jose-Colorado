@@ -36,6 +36,72 @@ body {
   line-height: 1.6;
 }
 
+.editing-programs,
+.three-programs,
+.software-programs {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+.editing-programs > .wrap,
+.three-programs > .wrap,
+.software-programs > .wrap {
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
+  margin: 0 auto;
+}
+
+.editing-programs .head,
+.three-programs .three-heading,
+.software-programs .software-heading {
+  align-self: start;
+}
+
+.editing-programs .programs-grid,
+.three-programs .programs-grid,
+.software-programs .programs-grid {
+  grid-row: 2;
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.program-card {
+  min-width: 0;
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid rgba(45, 68, 50, .2);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.program-card img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.program-card h3 {
+  margin: 24px 0 8px;
+  font: 400 1.65rem/1.2 var(--serif);
+}
+
+.program-card p { margin: 0; font-size: .9rem; }
+
+@media (max-width: 800px) {
+  .editing-programs > .wrap,
+  .three-programs > .wrap,
+  .software-programs > .wrap {
+    grid-template-rows: auto auto;
+  }
+}
+
 body.is-loading {
   overflow: hidden;
 }

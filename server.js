@@ -97,6 +97,7 @@ const revealSelectors = [
   '.project-hero-grid > *',
   '.three-heading',
   '.three-work-grid > *',
+  '.program-card',
   '.contact > .wrap > .eyebrow',
   '.contact-grid > *',
 ];

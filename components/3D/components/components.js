@@ -5,11 +5,13 @@ import { initScrollReveal } from '../../../server.js';
 const componentFolders = {
   'three-inicio-section': 'inicio',
   'three-proyectos-section': 'proyectos',
+  'three-programas-section': 'programas',
 };
 
 export const threeDLinks = [
   { label: 'Inicio', href: '#3d-inicio' },
   { label: 'Proyectos', href: '#3d-proyectos' },
+  { label: 'Programas', href: '#3d-programas' },
   { label: 'Contacto', href: '#3d-contacto' },
 ];
 

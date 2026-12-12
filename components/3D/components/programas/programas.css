@@ -1,0 +1,13 @@
+.portfolio-3d .three-programs {
+  --toolbar-background: var(--paper);
+  --toolbar-text-color: var(--ink);
+  --toolbar-logo-color: var(--ink);
+  scroll-margin-top: 0;
+  padding: 105px 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  .portfolio-3d .three-programs { padding: 115px 0 80px; }
+}

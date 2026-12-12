@@ -5,12 +5,14 @@ const componentFolders = {
   'software-perfil-section': 'perfil',
   'software-experiencia-section': 'experiencia',
   'software-habilidades-section': 'habilidades',
+  'software-programas-section': 'programas',
 };
 
 export const softwareLinks = [
   { label: 'Perfil', href: '#software-perfil' },
   { label: 'Experiencia', href: '#software-experiencia' },
   { label: 'Habilidades', href: '#software-habilidades' },
+  { label: 'Programas', href: '#software-programas' },
   { label: 'Contacto', href: '#software-contacto' },
 ];
 
