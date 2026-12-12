@@ -1,0 +1,9 @@
+.editing-programs {
+  --toolbar-background: var(--paper);
+  --toolbar-text-color: var(--ink);
+  --toolbar-logo-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.editing-programs .eyebrow { color: var(--indigo); }

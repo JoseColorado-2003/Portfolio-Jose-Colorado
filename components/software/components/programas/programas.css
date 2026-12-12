@@ -1,0 +1,9 @@
+.software-programs {
+  --toolbar-background: var(--paper);
+  --toolbar-text-color: var(--ink);
+  --toolbar-logo-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.software-programs .eyebrow { color: var(--indigo); }

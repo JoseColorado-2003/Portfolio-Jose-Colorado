@@ -34,6 +34,8 @@ class SharedContactComponent extends HTMLElement {
       this.innerHTML = markup;
       const section = this.querySelector('section');
       if (section) section.id = this.getAttribute('section-id') || 'contacto';
+      const eyebrowNumber = this.getAttribute('eyebrow-number');
+      if (section && eyebrowNumber) section.querySelector('.eyebrow').textContent = `${eyebrowNumber} / Contacto`;
       const backToTop = this.querySelector('[data-back-to-top]');
       if (backToTop) backToTop.setAttribute('href', this.getAttribute('top-href') || '#inicio');
       this.querySelectorAll('[data-current-year]').forEach((element) => {

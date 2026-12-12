@@ -38,7 +38,7 @@
 .links {
       display: flex;
       align-items: center;
-      gap: 23px;
+      gap: clamp(12px, 2vw, 23px);
       font-size: .78rem;
     }
 
